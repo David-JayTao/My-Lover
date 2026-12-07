@@ -1,0 +1,10 @@
+# 统一换行符：仓库里所有文本文件用 LF，二进制原样
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.pdf binary

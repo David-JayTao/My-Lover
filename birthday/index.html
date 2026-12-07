@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fdf6ec" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="A Little Cake, Made With Love — 给乖宝贝的一份生日惊喜，2026.12.20。"
+    />
+    <title>For My Sweetest Baby · 12.20</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fdf6ec'/%3E%3Cpath d='M9 21h14v4H9z' fill='%23f3d8c6'/%3E%3Cpath d='M11 14h10v8H11z' fill='%23fbf0e2'/%3E%3Cpath d='M16 8v5' stroke='%23c7a469' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M16 5.4c1.4 1.5 1.2 3.2 0 4.1-1.2-0.9-1.4-2.6 0-4.1z' fill='%23efb27a'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body data-ready="0" data-phase="entry">
+    <div id="app">
+      <canvas id="stage" role="img" aria-label="一座点着蜡烛的两层奶油生日蛋糕"></canvas>
+
+      <div class="scrim scrim--top" aria-hidden="true"></div>
+      <div class="scrim scrim--bottom" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <!-- ============================ ENTRY ============================ -->
+      <section id="entry" class="entry" aria-label="开场">
+        <header class="entry__head">
+          <p class="kicker">
+            <span class="kicker__rule"></span>
+            <span>A LITTLE CAKE, MADE WITH LOVE</span>
+            <span class="kicker__rule"></span>
+          </p>
+        </header>
+
+        <div class="entry__body">
+          <h1 class="title">
+            <span class="title__line">For My Sweetest</span>
+            <span class="title__line title__line--em">Baby</span>
+          </h1>
+          <p class="entry__sub">给乖宝贝的一份小小惊喜</p>
+
+          <button id="entryStart" class="seal" type="button" aria-label="打开这份生日惊喜">
+            <span class="seal__pulse" aria-hidden="true"></span>
+            <span class="seal__date">12·20</span>
+            <span class="seal__word">OPEN</span>
+          </button>
+
+          <p class="entry__hint">
+            <span class="entry__hint-line">点击打开</span>
+            <span class="entry__hint-dot">·</span>
+            <span class="entry__hint-line">建议全屏观看</span>
+          </p>
+        </div>
+
+        <footer class="entry__foot">
+          <p class="countdown__label" id="countdownLabel">距离 12 月 20 日，还有</p>
+          <div id="countdown" class="countdown" data-state="before">
+            <div class="count">
+              <span class="count__num" data-unit="days">—</span>
+              <span class="count__unit">Days</span>
+            </div>
+            <span class="count__sep" aria-hidden="true"></span>
+            <div class="count">
+              <span class="count__num" data-unit="hours">—</span>
+              <span class="count__unit">Hours</span>
+            </div>
+            <span class="count__sep" aria-hidden="true"></span>
+            <div class="count">
+              <span class="count__num" data-unit="minutes">—</span>
+              <span class="count__unit">Minutes</span>
+            </div>
+            <span class="count__sep" aria-hidden="true"></span>
+            <div class="count">
+              <span class="count__num" data-unit="seconds">—</span>
+              <span class="count__unit">Seconds</span>
+            </div>
+          </div>
+          <p class="entry__date">DECEMBER 20, 2026</p>
+        </footer>
+      </section>
+
+      <!-- ============================ CHROME =========================== -->
+      <header id="chrome" class="chrome">
+        <div class="brand">
+          <span class="brand__dot" aria-hidden="true"></span>
+          <span class="brand__text">MADE WITH LOVE · 12.20</span>
+        </div>
+        <div class="tools">
+          <button id="soundBtn" class="icon" type="button" aria-pressed="false" aria-label="打开声音">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="ico-speaker" d="M4.6 9.6h3l4.1-3.5v11.8l-4.1-3.5h-3z" />
+              <path class="ico-wave" d="M15.4 9.1c1.7 1.7 1.7 4.1 0 5.8M18.1 6.7c3.1 3.1 3.1 7.5 0 10.6" />
+              <path class="ico-mute" d="M15.6 9.4l4.4 5.2m0-5.2l-4.4 5.2" />
+            </svg>
+          </button>
+          <button id="fsBtn" class="icon" type="button" aria-label="全屏观看">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9.4 4.6H4.6v4.8M14.6 4.6h4.8v4.8M19.4 14.6v4.8h-4.8M4.6 14.6v4.8h4.8" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ========================== IN-SCENE TEXT ====================== -->
+      <div class="captions">
+        <div id="wish" class="wish">
+          <h2 class="wish__title">许个愿望吧。</h2>
+          <p class="wish__sub">Make a wish, my love.</p>
+        </div>
+        <p id="caption" class="caption"></p>
+        <p id="wishHint" class="hint"></p>
+      </div>
+
+      <!-- ============================ ACTIONS ========================== -->
+      <div id="actions" class="actions">
+        <button id="lightBtn" class="btn" type="button" data-active="0">
+          <span class="btn__label">点亮生日蜡烛</span>
+          <span class="btn__sub">LIGHT THE CANDLES</span>
+        </button>
+        <button id="blowBtn" class="btn" type="button" data-active="0">
+          <span class="btn__label">吹灭蜡烛</span>
+          <span class="btn__sub">BLOW OUT THE CANDLES</span>
+        </button>
+      </div>
+
+      <!-- ============================ FINALE =========================== -->
+      <section id="finale" class="finale" aria-label="生日祝福">
+        <div class="finale__inner">
+          <p class="kicker kicker--left">
+            <span class="kicker__rule"></span>
+            <span>HAPPY BIRTHDAY</span>
+          </p>
+          <h2 class="finale__title">生日快乐，<br />乖宝贝。</h2>
+          <p class="finale__wish">愿新的一岁，所有美好都如期而至。</p>
+          <p class="finale__wish">今天所有的甜，都属于你。</p>
+
+          <div class="finale__meta">
+            <span class="finale__date">12 · 20 · 2026</span>
+            <span class="finale__rule" aria-hidden="true"></span>
+            <span class="finale__sign">A little cake, made with love.</span>
+          </div>
+
+          <button id="replayBtn" class="btn btn--ghost" type="button">
+            <span class="btn__label">再看一次</span>
+            <span class="btn__sub">REPLAY</span>
+          </button>
+        </div>
+        <p class="finale__foot">FOR YOU, ALWAYS</p>
+      </section>
+
+      <!-- ============================ FALLBACK ========================= -->
+      <div id="fallback" class="fallback" hidden>
+        <div class="fallback__card">
+          <p class="kicker"><span class="kicker__rule"></span><span>A LITTLE CAKE, MADE WITH LOVE</span><span class="kicker__rule"></span></p>
+          <h1 class="fallback__title">For My Sweetest Baby</h1>
+          <p class="fallback__sub">给乖宝贝的一份小小惊喜</p>
+          <div class="fallback__cake" aria-hidden="true">
+            <span class="fallback__candle"></span>
+            <span class="fallback__flame"></span>
+          </div>
+          <p class="fallback__wish">生日快乐，乖宝贝。</p>
+          <p class="fallback__line">愿新的一岁，所有美好都如期而至。</p>
+          <p class="fallback__line">今天所有的甜，都属于你。</p>
+          <p class="fallback__date">12 · 20 · 2026</p>
+        </div>
+      </div>
+
+      <div id="curtain" class="curtain" aria-hidden="true"></div>
+      <div id="liveRegion" class="sr-only" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "birthday-for-baby",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A Little Cake, Made With Love — an interactive birthday gift for 2026.12.20.",
+  "scripts": {
+    "dev": "vite --port 5175",
+    "build": "vite build",
+    "preview": "vite preview --port 4175",
+    "fonts": "node scripts/fetch-fonts.mjs",
+    "qa": "node qa/flow.mjs && node qa/visual.mjs",
+    "qa:flow": "node qa/flow.mjs",
+    "qa:visual": "node qa/visual.mjs",
+    "qa:prod": "node qa/prod-check.mjs",
+    "qa:perf": "node qa/perf.mjs"
+  },
+  "dependencies": {
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1",
+    "vite": "^5.4.10"
+  }
+}

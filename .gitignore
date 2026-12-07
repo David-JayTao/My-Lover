@@ -1,0 +1,12 @@
+node_modules/
+dist/
+
+# QA 截图与运行日志（体积大、可随时重新生成）
+**/qa/shots/
+*.log
+
+# 生日项目的高清原图（仓库里保留压缩后的展示图）
+**/screenshots/full/
+
+.DS_Store
+Thumbs.db
