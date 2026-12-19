@@ -1,4 +1,4 @@
-﻿/* ==================================================================
+/* ==================================================================
    A Little Cake, Made With Love · 12.20
    Everything is ivory, ink and champagne. No cards, no glassmorphism,
    no decoration that does not earn its place.
@@ -716,214 +716,56 @@ body[data-sound='on'] .ico-mute {
   pointer-events: auto;
 }
 .finale__inner {
-  position: relative;
-  width: min(680px, 50%);
+  width: min(600px, 47%);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   padding-left: clamp(0px, 4vw, 72px);
 }
-/* a soft warm glow behind the letter, so it reads like a lit page */
-.finale__inner::before {
-  content: '';
-  position: absolute;
-  inset: -46px -36px -46px -74px;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    58% 54% at 44% 46%,
-    rgba(255, 243, 226, 0.78) 0%,
-    rgba(255, 243, 226, 0.32) 52%,
-    rgba(255, 243, 226, 0) 76%
-  );
-}
-
-/* === ornaments: a heart between two hairlines, and a little sage sprig === */
-.finale__ornament {
-  display: flex;
-  align-items: center;
-  pointer-events: none;
-}
-.finale__ornament svg {
-  display: block;
-  height: auto;
-  overflow: visible;
-}
-.finale__ornament--top {
-  margin-bottom: clamp(14px, 2.2vh, 22px);
-}
-.finale__ornament--top svg {
-  width: clamp(210px, 22vw, 300px);
-}
-.finale__ornament--top .orn-heart {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ornHeart 4.2s ease-in-out infinite;
-}
-.finale__ornament--bottom {
-  margin-top: clamp(12px, 1.9vh, 20px);
-  margin-left: -4px;
-}
-.finale__ornament--bottom svg {
-  width: clamp(140px, 14vw, 190px);
-  transform-origin: 8% 82%;
-  animation: ornSway 7.5s ease-in-out infinite;
-}
-@keyframes ornHeart {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.92;
-  }
-  45% {
-    transform: scale(1.08);
-    opacity: 1;
-  }
-}
-@keyframes ornSway {
-  0%,
-  100% {
-    transform: rotate(-1.2deg) translateY(0);
-  }
-  50% {
-    transform: rotate(1.6deg) translateY(-2px);
-  }
-}
-
-/* the letter: every line the same size, one configured line per <p>, verbatim */
+/* the letter: one configured line per <p>, shown verbatim */
 .finale__letter {
-  --letter-gap: clamp(5px, 0.85vh, 9px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--letter-gap);
+  gap: clamp(5px, 0.8vh, 9px);
   font-family: var(--font-cn);
-  color: #55473f;
-  text-shadow: 0 1px 22px rgba(255, 252, 246, 0.95);
+  color: var(--ink-soft);
+  text-shadow: 0 1px 22px rgba(255, 252, 246, 0.92);
 }
 .finale__letter p {
   margin: 0;
   font-weight: 300;
-  font-size: clamp(0.72rem, 1vw, 0.9rem);
+  font-size: clamp(0.72rem, 0.94vw, 0.84rem);
   line-height: 1.95;
   letter-spacing: 0.04em;
-  color: #55473f;
+  color: var(--ink-soft);
 }
-/* opening two lines */
 .finale__letter p.letter__lead {
   font-weight: 400;
-  letter-spacing: 0.1em;
+  line-height: 1.85;
+  letter-spacing: 0.12em;
   color: var(--ink);
 }
-/* the couplet: a slim gold rule at its left, in champagne ink */
 .finale__letter p.letter__couplet {
+  margin-top: 3px;
   font-weight: 400;
-  letter-spacing: 0.13em;
-  color: #9a7a42;
+  letter-spacing: 0.14em;
+  color: var(--ink);
 }
-.finale__letter p.letter__couplet--first {
-  margin-top: clamp(4px, 0.8vh, 8px);
-  margin-left: -18px;
-  padding: 2px 0 2px 16px;
-  border-left: 2px solid rgba(199, 164, 105, 0.55);
+.finale__letter p.letter__couplet + p:not(.letter__couplet) {
+  margin-top: 3px;
 }
-.finale__letter p.letter__couplet--first + p.letter__couplet {
-  margin-top: calc(-1 * var(--letter-gap));
-  margin-left: -18px;
-  padding: 2px 0 2px 16px;
-  border-left: 2px solid rgba(199, 164, 105, 0.55);
-}
-/* the birthday line: deep rose with a warm champagne wash behind it */
 .finale__letter p.letter__highlight {
-  margin-top: clamp(5px, 0.9vh, 9px);
-  margin-left: -12px;
-  padding: 3px 14px 3px 12px;
-  border-radius: 5px;
+  margin-top: clamp(3px, 0.6vh, 7px);
   font-weight: 400;
-  letter-spacing: 0.07em;
-  color: #a8445a;
-  background: linear-gradient(
-    90deg,
-    rgba(246, 207, 196, 0) 0%,
-    rgba(246, 207, 196, 0.62) 9%,
-    rgba(249, 225, 198, 0.68) 88%,
-    rgba(249, 225, 198, 0) 100%
-  );
+  letter-spacing: 0.08em;
+  color: var(--ink);
 }
-/* closing line + a tiny beating heart */
 .finale__letter p.letter__closing {
-  margin-top: clamp(3px, 0.6vh, 6px);
+  margin-top: clamp(2px, 0.4vh, 5px);
   font-weight: 400;
-  letter-spacing: 0.11em;
-  color: #a8445a;
-}
-.finale__letter p.letter__closing::after {
-  content: '';
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  margin-left: 10px;
-  vertical-align: -2px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' fill='%23d97c8b'/%3E%3C/svg%3E")
-    center / contain no-repeat;
-  transform-origin: center;
-  animation: heartPulse 3.4s ease-in-out infinite;
-}
-@keyframes heartPulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.18);
-  }
-}
-
-/* floating twinkles around the letter */
-.letter__spark {
-  position: absolute;
-  display: block;
-  color: var(--gold);
-  pointer-events: none;
-  animation: sparkTwinkle 4.8s ease-in-out infinite;
-}
-.letter__spark svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.letter__spark--1 {
-  top: -6px;
-  right: 38px;
-  width: 18px;
-  animation-delay: 0.2s;
-}
-.letter__spark--2 {
-  top: 38%;
-  right: 150px;
-  width: 14px;
-  color: #d9a56a;
-  animation-delay: 1.5s;
-  animation-duration: 5.6s;
-}
-.letter__spark--3 {
-  top: 75%;
-  right: 58px;
-  width: 16px;
-  color: #e0b07a;
-  animation-delay: 0.9s;
-  animation-duration: 4.2s;
-}
-@keyframes sparkTwinkle {
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scale(0.82) rotate(0deg);
-  }
-  50% {
-    opacity: 0.95;
-    transform: scale(1.1) rotate(14deg);
-  }
+  letter-spacing: 0.12em;
+  color: var(--ink);
 }
 .finale__title {
   margin: clamp(14px, 2.4vh, 26px) 0 0;
@@ -1183,59 +1025,33 @@ body[data-ready='1']::after {
     padding-left: 0;
     position: relative;
   }
-  .finale__inner::before {
-    inset: -30px -24px -30px -24px;
-    background: radial-gradient(
-      72% 60% at 50% 50%,
-      rgba(255, 243, 226, 0.82) 0%,
-      rgba(255, 243, 226, 0.32) 55%,
-      rgba(255, 243, 226, 0) 80%
-    );
-  }
-  .finale__ornament--top {
-    margin-bottom: 12px;
-  }
-  .finale__ornament--top svg {
-    width: 190px;
-  }
-  .finale__ornament--bottom {
-    margin-top: 10px;
-    margin-left: 0;
-  }
-  .finale__ornament--bottom svg {
-    width: 120px;
-  }
   .finale__letter {
     align-items: center;
-    --letter-gap: 4px;
+    gap: 4px;
   }
   .finale__letter p {
-    font-size: 0.68rem;
-    line-height: 1.76;
-    letter-spacing: 0.01em;
+    font-size: 0.74rem;
+    line-height: 1.8;
+    letter-spacing: 0.02em;
   }
-  .finale__letter p.letter__couplet--first,
-  .finale__letter p.letter__couplet--first + p.letter__couplet {
-    margin-left: 0;
-    padding: 0;
-    border-left: 0;
+  .finale__letter p.letter__lead {
+    line-height: 1.78;
+    letter-spacing: 0.08em;
   }
-  .finale__letter p.letter__couplet--first {
-    margin-top: 3px;
+  .finale__letter p.letter__couplet {
+    margin-top: 2px;
+    letter-spacing: 0.08em;
   }
-  .finale__letter p.letter__couplet--first + p.letter__couplet {
-    margin-top: 0;
+  .finale__letter p.letter__couplet + p:not(.letter__couplet) {
+    margin-top: 2px;
   }
   .finale__letter p.letter__highlight {
-    margin-left: 0;
-    margin-top: 4px;
-    padding: 2px 10px;
+    margin-top: 3px;
+    letter-spacing: 0.05em;
   }
   .finale__letter p.letter__closing {
     margin-top: 2px;
-  }
-  .letter__spark {
-    display: none;
+    letter-spacing: 0.08em;
   }
   .finale__title {
     line-height: 1.42;
@@ -1333,11 +1149,18 @@ body[data-ready='1']::after {
   .finale__sign {
     font-size: 0.7rem;
   }
-  /* every line stays the same size on phones too */
+  /* keep the two long lines from breaking after a single dangling character */
   .finale__letter p {
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     letter-spacing: 0.01em;
+    line-height: 1.82;
+  }
+  .finale__letter p.letter__lead {
+    letter-spacing: 0.06em;
     line-height: 1.78;
+  }
+  .finale__letter p.letter__highlight {
+    letter-spacing: 0.04em;
   }
   .seal {
     width: 84px;
@@ -1401,38 +1224,16 @@ html.is-qa *::after {
   display: none !important;
 }
 
-/* short desktop windows (e.g. 1497×587): keep the whole letter + ornaments in view */
-@media (max-height: 720px) and (min-width: 861px) {
-  .finale__letter {
-    --letter-gap: 5px;
-  }
-  .finale__letter p {
-    line-height: 1.84;
-  }
-  .finale__ornament--top {
-    margin-bottom: 12px;
-  }
-  .finale__ornament--top svg {
-    width: 240px;
-  }
-  .finale__ornament--bottom {
-    margin-top: 10px;
-  }
-  .finale__ornament--bottom svg {
-    width: 120px;
-  }
-  .letter__spark--1 {
-    top: -10px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .seal__pulse,
-  body[data-ready='0']::after,
-  .orn-heart,
-  .finale__ornament--bottom svg,
-  .letter__spark,
-  .finale__letter p.letter__closing::after {
+  body[data-phase='entry'] .scrim--bottom {
+  height: 36vh;
+  background: linear-gradient(0deg, rgba(255, 252, 246, 0.97) 0%, rgba(255, 252, 246, 0.7) 34%, rgba(255, 252, 246, 0) 100%);
+}
+body[data-phase='entry'] .scrim--top {
+  height: 22vh;
+}
+body[data-ready='0']::after {
     animation: none;
   }
   * {

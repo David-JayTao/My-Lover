@@ -132,26 +132,14 @@ export class Overlay {
     // finale letter — one <p> per configured line, text exactly as written
     const letterEl = document.getElementById('finaleLetter');
     if (letterEl && Array.isArray(C.finale.letter)) {
-      // 12 lines: opening ×2 / body / couplet ×2 / body ×2 / birthday / body ×2 / closing
-      const LINE_CLASS = [
-        'letter__lead',
-        'letter__lead',
-        'letter__body letter__body--first',
-        'letter__body',
-        'letter__couplet letter__couplet--first',
-        'letter__couplet',
-        'letter__body',
-        'letter__body',
-        'letter__highlight',
-        'letter__body',
-        'letter__body',
-        'letter__closing',
-      ];
       letterEl.innerHTML = '';
       C.finale.letter.forEach((line, i) => {
         const p = document.createElement('p');
         p.textContent = line;
-        p.className = LINE_CLASS[i] || 'letter__body';
+        if (i <= 1) p.className = 'letter__lead';
+        else if (i === 4 || i === 5) p.className = 'letter__couplet';
+        else if (i === 8) p.className = 'letter__highlight';
+        else if (i === 11) p.className = 'letter__closing';
         letterEl.append(p);
       });
     }
