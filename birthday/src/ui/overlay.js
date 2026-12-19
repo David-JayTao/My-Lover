@@ -129,6 +129,21 @@ export class Overlay {
     set(repLabel, C.finale.replay);
     set(repSub, C.finale.replaySub);
 
+    // finale letter — one <p> per configured line, text exactly as written
+    const letterEl = document.getElementById('finaleLetter');
+    if (letterEl && Array.isArray(C.finale.letter)) {
+      letterEl.innerHTML = '';
+      C.finale.letter.forEach((line, i) => {
+        const p = document.createElement('p');
+        p.textContent = line;
+        if (i <= 1) p.className = 'letter__lead';
+        else if (i === 4 || i === 5) p.className = 'letter__couplet';
+        else if (i === 8) p.className = 'letter__highlight';
+        else if (i === 11) p.className = 'letter__closing';
+        letterEl.append(p);
+      });
+    }
+
     this.el.soundBtn?.setAttribute('aria-label', C.ui.soundOff);
     this.el.fsBtn?.setAttribute('aria-label', C.ui.fullscreen);
 
@@ -239,7 +254,10 @@ export class Overlay {
     if (this._finaleOn !== ui.finale) {
       this._finaleOn = ui.finale;
       this.el.finale?.classList.toggle('is-on', ui.finale);
-      if (ui.finale) this.announce(`${C.finale.title}${C.finale.wish1}`);
+      if (ui.finale)
+        this.announce(
+          Array.isArray(C.finale.letter) ? C.finale.letter.join(' ') : `${C.finale.title}${C.finale.wish1}`
+        );
     }
     this.el.replayBtn?.setAttribute('data-active', ui.replay ? '1' : '0');
   }

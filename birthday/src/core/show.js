@@ -1,4 +1,4 @@
-﻿/**
+/**
  * show.js — the whole film as a pure function of (phase, phase-time, aspect).
  *
  * Nothing here mutates the scene. main.js asks for a snapshot every frame and
@@ -55,7 +55,17 @@ function cameraFor(phase, t, aspect) {
   const portrait = clamp01((1.24 - aspect) / 0.78);
   const entry = fitPose(pose(CAM.entry), aspect);
   const hero = fitPose(pose(CAM.hero), aspect);
-  const fin = fitPose(pose(CAM.finale), aspect);
+  const finBase = fitPose(pose(CAM.finale), aspect);
+  // Portrait: the finale letter sits under the cake, so lift the subject and
+  // re-centre it. The blow move lands on this same pose, so the switch from
+  // blow → finale is seamless on tall screens.
+  const fin =
+    portrait > 0.01
+      ? {
+          pos: [finBase.pos[0] * 0.45, finBase.pos[1], finBase.pos[2] * (1 + portrait * 0.06)],
+          look: [finBase.look[0] * 0.45, finBase.look[1] - portrait * 1.45, finBase.look[2]],
+        }
+      : finBase;
 
   switch (phase) {
     case 'entry':
@@ -80,14 +90,6 @@ function cameraFor(phase, t, aspect) {
       return mixPose(hero, fin, k);
     }
     default: {
-      // Portrait: the finale copy sits under the cake, so lift the subject and
-      // re-centre it (the desktop finale deliberately sets the cake to the right).
-      if (portrait > 0.01) {
-        return {
-          pos: [fin.pos[0] * 0.45, fin.pos[1], fin.pos[2] * (1 + portrait * 0.06)],
-          look: [fin.look[0] * 0.45, fin.look[1] - portrait * 0.95, fin.look[2]],
-        };
-      }
       return fin;
     }
   }

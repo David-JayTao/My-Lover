@@ -1,4 +1,4 @@
-﻿/* ==================================================================
+/* ==================================================================
    A Little Cake, Made With Love · 12.20
    Everything is ivory, ink and champagne. No cards, no glassmorphism,
    no decoration that does not earn its place.
@@ -716,11 +716,58 @@ body[data-sound='on'] .ico-mute {
   pointer-events: auto;
 }
 .finale__inner {
-  width: min(43ch, 46%);
+  width: min(600px, 47%);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   padding-left: clamp(0px, 4vw, 72px);
+}
+/* the letter: one configured line per <p>, shown verbatim */
+.finale__letter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(5px, 0.8vh, 9px);
+  font-family: var(--font-cn);
+  color: var(--ink-soft);
+  text-shadow: 0 1px 22px rgba(255, 252, 246, 0.92);
+}
+.finale__letter p {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(0.72rem, 0.94vw, 0.84rem);
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+.finale__letter p.letter__lead {
+  font-weight: 400;
+  font-size: clamp(0.86rem, 1.18vw, 1.05rem);
+  line-height: 1.85;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+}
+.finale__letter p.letter__couplet {
+  margin-top: 3px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+.finale__letter p.letter__couplet + p:not(.letter__couplet) {
+  margin-top: 3px;
+}
+.finale__letter p.letter__highlight {
+  margin-top: clamp(3px, 0.6vh, 7px);
+  font-weight: 400;
+  font-size: clamp(0.78rem, 1.02vw, 0.9rem);
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+.finale__letter p.letter__closing {
+  margin-top: clamp(2px, 0.4vh, 5px);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--ink);
 }
 .finale__title {
   margin: clamp(14px, 2.4vh, 26px) 0 0;
@@ -957,13 +1004,13 @@ body[data-ready='1']::after {
 @media (max-width: 860px) {
   .finale {
     align-items: flex-end;
-    padding-bottom: clamp(46px, 8.5vh, 86px);
+    padding-bottom: clamp(38px, 6.5vh, 68px);
   }
   .finale::before {
     content: '';
     position: absolute;
     inset: auto 0 0 0;
-    height: 52%;
+    height: 54%;
     background: linear-gradient(
       180deg,
       rgba(253, 246, 236, 0) 0%,
@@ -979,6 +1026,36 @@ body[data-ready='1']::after {
     text-align: center;
     padding-left: 0;
     position: relative;
+  }
+  .finale__letter {
+    align-items: center;
+    gap: 4px;
+  }
+  .finale__letter p {
+    font-size: 0.74rem;
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+  }
+  .finale__letter p.letter__lead {
+    font-size: 0.92rem;
+    line-height: 1.78;
+    letter-spacing: 0.08em;
+  }
+  .finale__letter p.letter__couplet {
+    margin-top: 2px;
+    letter-spacing: 0.08em;
+  }
+  .finale__letter p.letter__couplet + p:not(.letter__couplet) {
+    margin-top: 2px;
+  }
+  .finale__letter p.letter__highlight {
+    margin-top: 3px;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+  .finale__letter p.letter__closing {
+    margin-top: 2px;
+    letter-spacing: 0.08em;
   }
   .finale__title {
     line-height: 1.42;
@@ -1075,6 +1152,21 @@ body[data-ready='1']::after {
   }
   .finale__sign {
     font-size: 0.7rem;
+  }
+  /* keep the two long lines from breaking after a single dangling character */
+  .finale__letter p {
+    font-size: 0.7rem;
+    letter-spacing: 0.01em;
+    line-height: 1.82;
+  }
+  .finale__letter p.letter__lead {
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    line-height: 1.78;
+  }
+  .finale__letter p.letter__highlight {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
   }
   .seal {
     width: 84px;

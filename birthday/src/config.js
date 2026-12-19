@@ -1,4 +1,4 @@
-﻿/**
+/**
  * birthday-for-baby — the one file you need to edit.
  *
  * Every personal decision lives here: the date, every visible line of copy,
@@ -60,6 +60,21 @@ export const CONFIG = {
       replay: '再看一次',
       replaySub: 'REPLAY',
       footer: 'FOR YOU, ALWAYS',
+      // 终章左侧的手写信：一行一个 <p>，逐字保留原文、标点与换行，不要改动。
+      letter: [
+        '我最亲爱的宝贝，我的小天使',
+        '我的小太阳，我的未来',
+        '我感激20年前的这一天，因为从这天起，世界上有了我最爱的人！',
+        '我从未想过也从未奢求过会有这样一个人如此深刻地走进我的生命，成为我的生命。',
+        '目之所及，皆是你',
+        '心之所向，称为你。',
+        '我的宝贝，你知道吗？我时常好心疼好心疼你',
+        '我要紧紧抱住你，我要一直陪着你，我要你一直依赖我。',
+        '亲爱的宝贝，我的宝贝，生日快乐！！',
+        '超级开心陪你一起过的第一个生日捏！',
+        '宝宝放心，还有十个，一百个！！',
+        '宝贝，今天见！！',
+      ],
     },
     ui: {
       soundOn: '打开声音',
