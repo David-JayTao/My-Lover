@@ -25,11 +25,11 @@ export const CONFIG = {
   copy: {
     entry: {
       kicker: 'A LITTLE CAKE, MADE WITH LOVE',
-      title: 'For My Sweetest Baby',
+      title: 'For My Snow',
       subtitle: '给乖宝贝的一份小小惊喜',
       open: '打开',
       openSub: 'OPEN YOUR LITTLE SURPRISE',
-      hint: '点击打开 · 建议全屏观看',
+      hint: '',
       date: 'DECEMBER 20, 2026',
       countdownLabel: '距离 12 月 20 日，还有',
       countdownToday: '今天，就是你的生日',
