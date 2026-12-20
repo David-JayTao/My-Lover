@@ -10,3 +10,10 @@ dist/
 
 .DS_Store
 Thumbs.db
+
+# 便携版：大体积运行时 / 打包产物 / 运行状态（只进发行 ZIP，不进仓库）
+portable/node.exe
+portable/runtime/
+.portable-build/
+My-Lover-Portable-Windows-x64.zip
+My-Lover-Portable-Windows-x64.zip.sha256

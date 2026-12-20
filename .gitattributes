@@ -8,3 +8,9 @@
 *.woff binary
 *.woff2 binary
 *.pdf binary
+*.ico binary
+
+# 便携版 Windows 脚本：.bat 必须保持 CRLF；.vbs 是 UTF-16（按二进制原样保存）
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.vbs binary
